@@ -1,0 +1,52 @@
+services:
+  agents:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.agents
+    ports:
+      - "9000:9000"
+    environment:
+      # Vision LLM (remote machine — adjust to your network)
+      LM_STUDIO_BASE_URL: http://192.168.50.161:1234/v1
+      LM_STUDIO_VISION_MODEL: google/gemma-3-12b
+      # Text LLM (host machine via Docker gateway)
+      LM_STUDIO_TEXT_BASE_URL: http://host.docker.internal:1234/v1
+      LM_STUDIO_TEXT_MODEL: openai/gpt-oss-20b
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  server:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.server
+    ports:
+      - "8000:8000"
+    environment:
+      APP_NAME: Web Editor Backend
+      DEBUG: "false"
+      # Point at the agents service (docker-compose service name)
+      AGENTS_SERVICE_URL: http://agents:9000
+      # Storage
+      UPLOAD_DIR: /data/uploads
+      MAX_UPLOAD_SIZE_MB: "50"
+      # CORS
+      CORS_ORIGINS: '["http://localhost:5173","http://localhost:3000"]'
+    volumes:
+      - uploads:/data/uploads
+    depends_on:
+      - agents
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5173:80"
+    depends_on:
+      - server
+    restart: unless-stopped
+
+volumes:
+  uploads:

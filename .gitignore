@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+*.egg
+dist/
+build/
+*.whl
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+htmlcov/
+.coverage
+*.cover
+
+# Virtual environments
+.venv/
+venv/
+.python-version
+
+# Environment secrets
+.env
+.env.local
+.env.*.local
+
+# Uploads & data
+uploads/
+backend/uploads/
+backend/data/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+*.code-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+.eslintcache
+
+# Package manager locks (keep poetry.lock, ignore npm lock if desired)
+# package-lock.json
+
+# Docker
+*.log
+docker-compose.override.yml
